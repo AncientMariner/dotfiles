@@ -38,7 +38,7 @@ return {
                 -- "vtsls",
                 "tailwindcss",
 				"pyright",
-                "jdtls",
+				-- "jdtls",
             },
         })
 
