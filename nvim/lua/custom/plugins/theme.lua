@@ -7,6 +7,7 @@ local c_silver     = "#aaaaaa"
 local c_light_gray = "#c1c1c1"
 local c_teal       = "#5f8787"
 local c_teal_dark  = "#486e6f"
+local hglt_yellow  = "#f7bd03"
 
 -- black metal (base)
 local c_bm_rose        = "#dd9999"
@@ -104,6 +105,7 @@ local function apply_white_metal(p)
     hl(0, "Pmenu",        { fg = c_dark_dim,   bg = c_near_white })
     hl(0, "PmenuSel",     { fg = c_white,      bg = p.kw })
     hl(0, "TelescopeSelection", { fg = c_white, bg = p.sp })
+    hl(0, "TelescopeMatching",  { fg = hglt_yellow })
 end
 
 local function apply_black_metal(p)
@@ -128,12 +130,13 @@ local function apply_black_metal(p)
     hl(0, "Pmenu",        { fg = c_light_gray, bg = c_black })
     hl(0, "PmenuSel",     { fg = c_black,      bg = p.kw })
 	hl(0, "TelescopeSelection", { fg = c_black, bg = p.sp })
+	hl(0, "TelescopeMatching",  { fg = hglt_yellow })
 end
 
 function ColorMyPencils(color)
 	-- color = color or "rose-pine-moon"
  	-- color = color or "catppuccin"
- 	color = color or "black-metal-nile"
+ 	color = color or "black-metal-gorgoroth"
 	-- color = color or "gruvbox"
 	-- color = color or "white-metal"
 	-- color = color or "brightburn"
