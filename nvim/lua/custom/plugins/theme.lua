@@ -42,6 +42,12 @@ local c_bm_dark_stone  = "#626b67"
 -- black metal (nile) - sand
 local c_bm_sand        = "#aa9988"
 local c_bm_olive       = "#777755"
+-- local c_bm_metropolis_bg  = "#131313"
+local c_bm_metropolis_bg  = "#1a1a1a"
+local c_bm_metropolis_fg  = "#b8c0c8"
+local c_bm_metropolis_kw  = "#5f7f9f"
+local c_bm_metropolis_str = "#9eae86"
+local c_bm_metropolis_sp  = "#a87b50"
 
 local c_white       = "#f5f5f0"
 local c_near_white  = "#e8e8e3"
@@ -81,6 +87,14 @@ local black_metal_palettes = {
     ["black-metal-khold"]       = { kw = c_teal,        str = c_bm_near_white, sp = c_bm_crimson    },
     ["black-metal-marduk"]      = { kw = c_teal,        str = c_bm_stone,      sp = c_bm_dark_stone },
     ["black-metal-nile"]        = { kw = c_teal,        str = c_bm_sand,       sp = c_bm_olive      },
+    ["black-metal-metropolis"] = {
+        bg = c_bm_metropolis_bg,
+        float_bg = c_bm_metropolis_bg,
+        fg = c_bm_metropolis_fg,
+        kw = c_bm_metropolis_kw,
+        str = c_bm_metropolis_str,
+        sp = c_bm_metropolis_sp,
+    },
 }
 
 local function apply_white_metal(p)
@@ -111,12 +125,14 @@ end
 local function apply_black_metal(p)
     vim.cmd.colorscheme("default")
     local hl = vim.api.nvim_set_hl
-    hl(0, "Normal",       { fg = c_light_gray, bg = c_black })
-    hl(0, "NormalFloat",  { fg = c_light_gray, bg = c_black })
+    local bg = p.bg or c_black
+    local fg = p.fg or c_light_gray
+    hl(0, "Normal",       { fg = fg, bg = bg })
+    hl(0, "NormalFloat",  { fg = fg, bg = bg })
     hl(0, "Comment",      { fg = c_dark_gray })
     hl(0, "Constant",     { fg = p.str })
     hl(0, "String",       { fg = p.str })
-    hl(0, "Identifier",   { fg = c_light_gray })
+    hl(0, "Identifier",   { fg = fg })
     hl(0, "Function",     { fg = c_silver })
     hl(0, "Statement",    { fg = p.kw })
     hl(0, "Keyword",      { fg = p.kw })
@@ -126,17 +142,25 @@ local function apply_black_metal(p)
     hl(0, "CursorLineNr", { fg = c_gray, bold = true })
     hl(0, "Visual",       { fg = c_black,      bg = c_light_gray })
     hl(0, "Search",       { fg = c_black,      bg = p.sp })
-    hl(0, "StatusLine",   { fg = c_light_gray, bg = c_black })
-    hl(0, "Pmenu",        { fg = c_light_gray, bg = c_black })
+    hl(0, "StatusLine",   { fg = fg, bg = bg })
+    hl(0, "Pmenu",        { fg = fg, bg = bg })
     hl(0, "PmenuSel",     { fg = c_black,      bg = p.kw })
 	hl(0, "TelescopeSelection", { fg = c_black, bg = p.sp })
 	hl(0, "TelescopeMatching",  { fg = hglt_yellow })
+
+
+	hl(0, "NormalFloat", {
+	  fg = fg,
+	  bg = "#28231d",
+	})
+
 end
 
 function ColorMyPencils(color)
 	-- color = color or "rose-pine-moon"
- 	-- color = color or "catppuccin"
- 	color = color or "black-metal-gorgoroth"
+  	-- color = color or "catppuccin"
+  	color = color or "black-metal-gorgoroth"
+	-- color = color or "black-metal-metropolis"
 	-- color = color or "gruvbox"
 	-- color = color or "white-metal"
 	-- color = color or "brightburn"
