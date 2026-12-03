@@ -42,8 +42,8 @@ return {
 				},
                 mappings = {
                     i = {
-						['<C-u>'] = false,
-						['<C-d>'] = false,
+					    ['<C-u>'] = actions.preview_scrolling_up,
+                        ['<C-d>'] = actions.preview_scrolling_down,
                         ["<C-k>"] = actions.move_selection_previous, -- move to prev result
                         ["<C-j>"] = actions.move_selection_next, -- move to next result
 						-- ["<C-n>"] = agtions.cycle_history_next,
