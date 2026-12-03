@@ -10,8 +10,16 @@ return {
   },
   config = function()
     local neotest = require("neotest")
+	local colors = {
+	  fujiGray = "#626b67",
+	  samuraiRed = "#974b46",
+	  springGreen = "#9eae86",
+	  carpYellow = "#f7bd03",
+	  crystalBlue = "#5f7f9f",
+	  oniViolet = "#a87b50",
+	}
 
-	local colors = vim.cmd.colorscheme(color)
+	-- local colors = vim.cmd.colorscheme(color)
     -- local colors = require("colorscheme")
 
     -- get neotest namespace (api call creates or returns namespace)
@@ -120,7 +128,7 @@ return {
     vim.api.nvim_set_hl(0, 'NeotestNamespace', { fg = colors.crystalBlue })
     vim.api.nvim_set_hl(0, 'NeotestAdapterName', { fg = colors.oniViolet })
 
-    local map_opts = { noremap = true, silent = true, nowait = true }
+    -- local map_opts = { noremap = true, silent = true, nowait = true }
     vim.keymap.set(
       "n",
       "<Leader>tf",
@@ -172,7 +180,8 @@ return {
       "n",
       "<Leader>ta",
       function()
-        neotest.run.run({vim.loop.cwd()})
+        -- neotest.run.run({vim.loop.cwd()})
+        neotest.run.run(vim.fn.getcwd())
       end,
 	  {desc = "[t]est run [a]ll"}
     )
@@ -216,7 +225,8 @@ return {
       "<Leader>tl",
       function()
         neotest.run.run_last({ enter = true })
-        neotest.output.open({ last_run = true, enter = true })
+				-- open it by running leader-to
+        -- neotest.output.open({ last_run = true, enter = true })
       end,
       { noremap = true, silent = true, nowait = true, desc = "[T]est run [l]ast"}	
     )
