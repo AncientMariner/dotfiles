@@ -1,0 +1,45 @@
+curl -LO https://github.com/neovim/neovim/releases/download/v0.11.5/nvim-macos-arm64.tar.gz
+tar xzf nvim-macos-arm64.tar.gz
+sudo cp -r nvim-macos-arm64/* /opt/local
+nvim --version
+
+Build from source:
+
+git clone --depth 1 --branch v0.12.7 https://github.com/neovim/neovim.git
+cd neovim
+make CMAKE_BUILD_TYPE=Release
+sudo make install
+
+If make previously failed because cmake was missing, first install the build tools:
+sudo port install cmake ninja pkgconfig gettext curl
+xcode-select --install
+Then, from the same cloned repository:
+cd /Users/<user>/.config/nvim/neovim
+make CMAKE_BUILD_TYPE=Release CMAKE_GENERATOR=Ninja
+sudo make install
+The source build installs to:
+/usr/local/bin/nvim
+
+But your shell finds /opt/local/bin/nvim first—the downloaded binary that is being killed. Verify the source-built one directly:
+/usr/local/bin/nvim --version
+export PATH="/usr/local/bin:$PATH"
+which nvim
+nvim --version
+
+
+For cleanup
+
+rm -f ~/.local/share/nvim/site/parser/lua.so
+rm -rf ~/.local/share/nvim/site/queries/lua
+rm -rf ~/.local/share/nvim/site/pack/plugins/start/nvim-treesitter
+rm -rf ~/.local/share/nvim/site/pack/plugins/start/nvim-treesitter-context
+rm -rf ~/.local/share/nvim/site/pack/plugins/start/nvim-treesitter-textobjects
+
+mv ~/.local/share/nvim/lazy/nvim-treesitter/parser \
+   ~/.local/share/nvim/lazy/nvim-treesitter/parser-0.11-backup
+
+   mv ~/.local/share/nvim/lazy/nvim-treesitter/parser-info \
+   ~/.local/share/nvim/lazy/nvim-treesitter/parser-info-0.11-backup
+
+brew install tree-sitter 
+brew install tree-sitter-cli

@@ -1,6 +1,7 @@
-vim.api.nvim_exec ('language en_US', true)
+vim.api.nvim_exec2('language en_US')
 vim.opt.encoding = "utf-8"
-
+vim.o.autoread = true
+vim.wo.foldtext = "v:lua.vim.lsp.foldtext()"
 vim.g.mapleader = " "
 -- vim.keymap.set("n", "<leader>pv", vim.cmd.Ex)
 
@@ -41,14 +42,14 @@ vim.opt.wildmenu = true
 -- filetype related 
 vim.api.nvim_create_autocmd("FileType", {
     pattern = {"gitcommit"},
-    callback = function(ev)
+    callback = function()
         vim.api.nvim_set_option_value("textwidth", 72, {scope = "local"})
     end
 })
 
 vim.api.nvim_create_autocmd("FileType", {
     pattern = {"markdown"},
-    callback = function(ev)
+    callback = function()
         vim.api.nvim_set_option_value("textwidth", 0, {scope = "local"})
         vim.api.nvim_set_option_value("wrapmargin", 0, {scope = "local"})
         vim.api.nvim_set_option_value("linebreak", true, {scope = "local"})

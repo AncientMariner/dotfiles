@@ -117,21 +117,12 @@ return {
             capabilities = capabilities,
         }
 
-        -- Configure lua_ls with deferred library loading to avoid blocking startup
+        -- Configure lua_ls without indexing every installed plugin on startup.
         vim.lsp.config.lua_ls = {
             cmd = { 'lua-language-server' },
             filetypes = { 'lua' },
             root_markers = { '.luarc.json', '.luarc.jsonc', '.luacheckrc', '.stylua.toml', 'stylua.toml', 'selene.toml', 'selene.yml', '.git' },
             capabilities = capabilities,
-            on_init = function(client)
-                -- Defer loading runtime files until after server starts
-                vim.schedule(function()
-                    if client and client.workspace_did_change_configuration then
-                        client.config.settings.Lua.workspace.library = vim.api.nvim_get_runtime_file("", true)
-                        client.notify('workspace/didChangeConfiguration', { settings = client.config.settings })
-                    end
-                end)
-            end,
             settings = {
                 Lua = {
                     runtime = {
@@ -142,6 +133,10 @@ return {
                     },
                     workspace = {
                         checkThirdParty = false,
+                        library = {
+                            vim.env.VIMRUNTIME,
+                            vim.fn.stdpath("config"),
+                        },
                     },
                     format = {
                         enable = true,
@@ -155,6 +150,19 @@ return {
                 }
             }
         }
+
+        vim.api.nvim_create_user_command("LuaLSFullRuntime", function()
+            local library = vim.api.nvim_get_runtime_file("", true)
+
+            for _, client in ipairs(vim.lsp.get_clients({ name = "lua_ls" })) do
+                client.config.settings.Lua.workspace.library = library
+                client:notify("workspace/didChangeConfiguration", {
+                    settings = client.config.settings,
+                })
+            end
+        end, {
+            desc = "Index the full Neovim runtime in LuaLS",
+        })
 
         -- Set Zig-specific options
         vim.g.zig_fmt_parse_errors = 0

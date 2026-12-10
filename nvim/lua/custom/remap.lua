@@ -36,6 +36,20 @@ vim.keymap.set("n", "<leader>fr", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left>
 
 vim.keymap.set("i", "<C-c>", "<Esc>")
 
+vim.cmd("packadd nvim.undotree")
+vim.cmd("packadd nvim.difftool")
+
+vim.keymap.set("n", "<leader>u", "<cmd>Undotree<CR>", {
+  desc = "Toggle undo tree",
+})
+
+vim.keymap.set("n", "<leader>i", "<cmd>Inspect<CR>", {
+  desc = "[I]nspect syntax",
+})
+vim.keymap.set("x", "<leader>i", ":'<,'>inspect<cr>", {
+  desc = "[i]nspect selected syntax",
+})
+
 -- defined in cmp.lua
 -- vim.keymap.set("n", "gd", function() vim.lsp.buf.definition() end, opts)
 -- leader gr vim.keymap.set("n", "<leader>vrr", function() vim.lsp.buf.references() end, opts)
@@ -62,7 +76,7 @@ local function FloatingTerminal()
   if not terminal_state.buf or not vim.api.nvim_buf_is_valid(terminal_state.buf) then
     terminal_state.buf = vim.api.nvim_create_buf(false, true)
     -- Set buffer options for better terminal experience
-    vim.api.nvim_buf_set_option(terminal_state.buf, 'bufhidden', 'hide')
+    vim.api.nvim_set_option_value('bufhidden', 'hide', {buf=terminal_state.buf})
   end
 
   -- Calculate window dimensions
@@ -83,11 +97,11 @@ local function FloatingTerminal()
   })
 
   -- Set transparency for the floating window
-  vim.api.nvim_win_set_option(terminal_state.win, 'winblend', 0)
+  vim.api.nvim_set_option_value('winblend', 0, {win=terminal_state.win})
 
   -- Set transparent background for the window
-  vim.api.nvim_win_set_option(terminal_state.win, 'winhighlight',
-    'Normal:FloatingTermNormal,FloatBorder:FloatingTermBorder')
+  vim.api.nvim_set_option_value('winhighlight',
+    'Normal:FloatingTermNormal,FloatBorder:FloatingTermBorder', {win=terminal_state.win})
 
   -- Define highlight groups for transparency
   vim.api.nvim_set_hl(0, "FloatingTermNormal", { bg = "none" })
@@ -104,7 +118,9 @@ local function FloatingTerminal()
   end
 
   if not has_terminal then
-    vim.fn.termopen(os.getenv("SHELL"))
+	vim.fn.jobstart({ vim.env.SHELL or vim.o.shell }, {
+	  term = true,
+	})
   end
 
   terminal_state.is_open = true
@@ -132,11 +148,10 @@ local function CloseFloatingTerminal()
 end
 
 -- Key mappings
-vim.keymap.set("n", "<leader>T", FloatingTerminal, { noremap = true, silent = true, desc = "Toggle floating terminal" })
-vim.keymap.set("t", "<Esc>", function()
+vim.keymap.set("n", "<F2>", FloatingTerminal, { noremap = true, silent = true, desc = "Toggle floating terminal" })
+vim.keymap.set("t", "<F2>", function()
   if terminal_state.is_open then
     vim.api.nvim_win_close(terminal_state.win, false)
     terminal_state.is_open = false
   end
 end, { noremap = true, silent = true, desc = "Close floating terminal from terminal mode" })
-

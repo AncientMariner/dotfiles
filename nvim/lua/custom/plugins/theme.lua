@@ -49,6 +49,36 @@ local c_bm_metropolis_kw  = "#5f7f9f"
 local c_bm_metropolis_str = "#9eae86"
 local c_bm_metropolis_sp  = "#a87b50"
 
+local brightburn = {
+    beige = "#efdcbc",
+    beige2 = "#bfb096",
+    beige3 = "#b4aa99",
+    black = "#18181b",
+    pureblack = "#000000",
+    purewhite = "#ffffff",
+    blue = "#8cd0d3",
+    gray = "#333333",
+    gray0 = "#6a6a6e",
+    gray1 = "#99999d",
+    gray2 = "#cbcbcf",
+    gray3 = "#b4aa99",
+    gray4 = "#262628",
+    green = "#acd2ac",
+    green2 = "#9ece9e",
+    green3 = "#93b3a3",
+    green4 = "#b1c37c",
+    green5 = "#52dcbd",
+    orange = "#ffa263",
+    orange2 = "#ffaf00",
+    pink = "#ffc1c1",
+    red = "#ac4142",
+    red2 = "#f0616d",
+    silk = "#ffcfaf",
+    white = "#dcdccc",
+    yellow = "#ffd787",
+    yellow2 = "#ffe636",
+}
+
 local c_white       = "#f5f5f0"
 local c_near_white  = "#e8e8e3"
 local c_light_stone = "#d0d0c8"
@@ -156,22 +186,94 @@ local function apply_black_metal(p)
 
 end
 
+local function apply_brightburn(p)
+    vim.cmd.colorscheme("default")
+    local hl = vim.api.nvim_set_hl
+    local default = { fg = p.white, bg = p.black }
+
+    hl(0, "Normal", default)
+    hl(0, "NormalNC", default)
+    hl(0, "NormalFloat", default)
+    hl(0, "SignColumn", { bg = p.black })
+    hl(0, "FloatBorder", { fg = p.gray0, bg = p.black })
+    hl(0, "Boolean", { fg = p.orange })
+    hl(0, "ColorColumn", { bg = p.gray })
+    hl(0, "Comment", { fg = p.green })
+    hl(0, "Conditional", { fg = p.yellow, bold = true })
+    hl(0, "Constant", default)
+    hl(0, "CursorLineNr", { fg = p.gray0 })
+    hl(0, "Define", { fg = p.silk })
+    hl(0, "DiagnosticError", { fg = p.red2 })
+    hl(0, "DiagnosticHint", { fg = p.green })
+    hl(0, "DiagnosticInfo", { fg = p.blue })
+    hl(0, "DiagnosticWarn", { fg = p.orange })
+    hl(0, "DiffAdd", { fg = p.pureblack, bg = p.green4 })
+    hl(0, "DiffChange", { fg = p.pureblack, bg = p.orange })
+    hl(0, "DiffDelete", { fg = p.pureblack, bg = p.red })
+    hl(0, "DiffText", { fg = p.pureblack, bg = p.red })
+    hl(0, "Directory", { fg = p.blue, bold = true })
+    hl(0, "EndOfBuffer", { fg = p.gray })
+    hl(0, "Float", { fg = p.blue })
+    hl(0, "Folded", { fg = p.green3, bg = p.gray })
+    hl(0, "FoldColumn", { fg = p.green3, bg = p.gray })
+    hl(0, "Function", default)
+    hl(0, "Identifier", default)
+    hl(0, "IncSearch", { fg = p.black, bg = p.yellow2, bold = true })
+    hl(0, "Keyword", { fg = p.yellow, bold = true })
+    hl(0, "LineNr", { fg = p.gray3 })
+    hl(0, "Macro", { fg = p.silk })
+    hl(0, "MatchParen", { fg = p.purewhite, bg = p.gray, bold = true })
+    hl(0, "ModeMsg", { fg = p.green })
+    hl(0, "Number", { fg = p.blue })
+    hl(0, "Operator", default)
+    hl(0, "Pmenu", { fg = p.beige, bg = p.gray })
+    hl(0, "PmenuSel", { fg = p.pureblack, bg = p.orange2 })
+    hl(0, "PreProc", default)
+    hl(0, "QuickFixLine", { fg = p.orange2 })
+    hl(0, "Search", { fg = p.black, bg = p.white })
+    hl(0, "Special", { fg = p.yellow })
+    hl(0, "SpellBad", { fg = p.orange })
+    hl(0, "SpellCap", { fg = p.blue })
+    hl(0, "SpellLocal", { fg = p.green2 })
+    hl(0, "Statement", { fg = p.yellow })
+    hl(0, "StatusLine", { fg = p.white, bg = p.gray })
+    hl(0, "StatusLineNC", { fg = p.gray0, bg = p.gray4 })
+    hl(0, "String", { fg = p.pink })
+    hl(0, "Structure", { fg = p.orange })
+    hl(0, "TabLine", { fg = p.beige, bg = p.gray })
+    hl(0, "TabLineSel", { fg = p.pureblack, bg = p.orange2 })
+    hl(0, "Type", { fg = p.orange })
+    hl(0, "Typedef", { fg = p.orange })
+    hl(0, "VertSplit", { fg = p.red })
+    hl(0, "netrwExe", { fg = p.green2 })
+    hl(0, "vimCommentTitle", default)
+    hl(0, "vimOption", { fg = p.yellow })
+    hl(0, "vimSep", default)
+    hl(0, "zigVarDecl", { fg = p.yellow })
+    hl(0, "TelescopeSelection", { fg = p.pureblack, bg = p.orange2 })
+    hl(0, "TelescopeMatching", { fg = p.yellow2 })
+    hl(0, "TelescopeNormal", default)
+    hl(0, "TelescopePromptNormal", default)
+    hl(0, "TelescopeResultsNormal", default)
+    hl(0, "TelescopePreviewNormal", default)
+end
+
 function ColorMyPencils(color)
 	-- color = color or "rose-pine-moon"
   	-- color = color or "catppuccin"
-  	color = color or "black-metal-gorgoroth"
-	-- color = color or "black-metal-metropolis"
+  	-- color = color or "black-metal-gorgoroth"
+	color = color or "black-metal-metropolis"
 	-- color = color or "gruvbox"
 	-- color = color or "white-metal"
 	-- color = color or "brightburn"
 
 	local bm = black_metal_palettes[color]
 	local wm = white_metal_palettes[color]
-	vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
-	vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
 	vim.api.nvim_set_hl(0, "LineNr", { fg = "#7f849c" })
 	vim.api.nvim_set_hl(0, "CursorLineNr", { fg = "#7f849c", bold = true })
-	if bm then
+	if color == "brightburn" then
+		apply_brightburn(brightburn)
+	elseif bm then
 		apply_black_metal(bm)
 	elseif wm then
 		apply_white_metal(wm)
@@ -181,10 +283,6 @@ function ColorMyPencils(color)
 end
 
 return {
-
-    {
-        "erikbackman/brightburn.vim",
-    },
 
     {
         "ellisonleao/gruvbox.nvim",
@@ -257,7 +355,7 @@ return {
    {
 		"catppuccin/nvim",
 		name = "catppuccin",
-		tag = "v1.7.0",
+		tag = "v2.0.0",
 		enabled = true,
 		priority = 1000,
 		config = function()

@@ -1,50 +1,58 @@
 return {
     "nvim-treesitter/nvim-treesitter",
+    branch = "main",
+    lazy = false,
     build = ":TSUpdate",
     dependencies = {
-        {"nvim-treesitter/nvim-treesitter-textobjects"}, -- Syntax aware text-objects
         {
-            "nvim-treesitter/nvim-treesitter-context", -- Show code context
-            opts = {enable = true, mode = "topline", line_numbers = true}
-        }
+            "nvim-treesitter/nvim-treesitter-textobjects",
+            branch = "main",
+        },
+        {
+            "nvim-treesitter/nvim-treesitter-context",
+            opts = { enable = true, mode = "topline", line_numbers = true },
+        },
+        -- {
+        --     "shrey99sh/ts-node-select",
+        --     version = "release/v0.1.2",
+        --     config = function()
+        --         require("ts-node-select").setup({
+        --             keymaps = {
+        --                 init = "<C-Space>",
+        --                 expand = "<C-Space>",
+        --                 shrink = "<C-BS>",
+        --             },
+        --         })
+        --     end,
+        -- },
     },
     config = function()
-        local treesitter = require("nvim-treesitter.configs")
+        local treesitter = require("nvim-treesitter")
+        local parsers = {
+            "csv", "dockerfile", "gitignore", "go", "gomod", "gosum",
+            "gowork", "javascript", "json", "lua", "luadoc", "markdown",
+            "markdown_inline", "python", "sql", "terraform", "yaml", "just",
+            "query", "vim", "vimdoc", "bash", "diff",
+        }
 
         treesitter.setup({
-            ensure_installed = {
-                "csv", "dockerfile", "gitignore", "go", "gomod", "gosum",
-                "gowork", "javascript", "json", 
-				"lua", "luadoc", 
-				"markdown", "markdown_inline",
-				-- "php",
-                -- "proto", 
-				-- "python", 
-				-- "rego", 
-				-- "ruby", 
-				"sql", 
-				-- "svelte", 
-				"terraform",
-				"yaml", "just", 
-				"query", "vim", "vimdoc", "bash", "diff",
-            },
-            indent = {enable = true},
-            auto_install = true,
-            sync_install = false,
-            highlight = {
-                enable = true,
-                disable = {"csv"}, -- preferring chrisbra/csv.vim
-            },
-			incremental_selection = {
-				enable = true,
-				keymaps = {
-					init_selection = "<c-space>",
-					node_incremental = "<c-space>",
-					scope_incremental = "<c-s>",
-					node_decremental = "<c-backspace>",
-				},
-			},
-            textobjects = {select = {enable = true, lookahead = true}}
+            install_dir = vim.fn.stdpath("data") .. "/site",
         })
-    end
+        treesitter.install(parsers)
+
+        require("nvim-treesitter-textobjects").setup({
+            select = {
+                lookahead = true,
+            },
+        })
+
+        vim.api.nvim_create_autocmd("FileType", {
+            group = vim.api.nvim_create_augroup("treesitter", { clear = true }),
+            callback = function(event)
+                if pcall(vim.treesitter.start, event.buf) then
+                    vim.bo[event.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+                end
+            end,
+        })
+    end,
 }
