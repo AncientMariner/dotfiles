@@ -269,8 +269,14 @@ function ColorMyPencils(color)
 
 	local bm = black_metal_palettes[color]
 	local wm = white_metal_palettes[color]
+	local is_custom = color == "brightburn" or bm ~= nil or wm ~= nil
+
+	vim.g.active_theme = color
+	vim.g.active_theme_is_custom = is_custom
+
 	vim.api.nvim_set_hl(0, "LineNr", { fg = "#7f849c" })
 	vim.api.nvim_set_hl(0, "CursorLineNr", { fg = "#7f849c", bold = true })
+
 	if color == "brightburn" then
 		apply_brightburn(brightburn)
 	elseif bm then
