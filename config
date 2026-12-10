@@ -58,7 +58,8 @@ command = zsh
 # font-family-italic = IosevkaTerm Nerd Font Mono
 # font-family-bold-italic = Iosevka Term Slab
 # font-family = Pragmasevka Nerd Font
-font-family ="Hasklug Nerd Font Propo"
+# font-family ="Hasklug Nerd Font Propo"
+font-family ="Atkinson Nerd Font Mono"
 
 # Apply a font feature. This can be repeated multiple times to enable multiple
 # font features. You can NOT set multiple font features with a single value

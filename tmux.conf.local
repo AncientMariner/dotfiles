@@ -166,7 +166,8 @@ tmux_conf_theme_pane_border_style=thin
 tmux_conf_theme_pane_border="$tmux_conf_theme_colour_gray_alt"
 tmux_conf_theme_pane_active_border="$tmux_conf_theme_colour_lapis_lazuli"
 %if #{>=:#{version},3.2}
-tmux_conf_theme_pane_active_border="#{?pane_in_mode,$tmux_conf_theme_colour_rust,#{?synchronize-panes,$tmux_conf_theme_colour_castleton_green,$tmux_conf_theme_colour_lapis_lazuli}}"
+# tmux_conf_theme_pane_active_border="#{?pane_in_mode,$tmux_conf_theme_colour_rust,#{?synchronize-panes,$tmux_conf_theme_colour_castleton_green,$tmux_conf_theme_colour_lapis_lazuli}}"
+tmux_conf_theme_pane_active_border="#{?pane_in_mode,$tmux_conf_theme_colour_rust,#{?synchronize-panes,$tmux_conf_theme_colour_castleton_green,$tmux_conf_theme_colour_spice}}"
 %endif
 
 # pane indicator colours (when you hit <prefix> + q)
@@ -314,7 +315,7 @@ tmux_conf_theme_right_separator_sub='\uE0B3'  #   PowerlineSymbols.otf font, see
 tmux_conf_theme_status_left=" ❐ #S | 🐝 | #{pretty_pane_current_path} "
 # tmux_conf_theme_status_left=" ❐ #S | 🐈🐋| #{pretty_pane_current_path} "
 # tmux_conf_theme_status_right=" #{prefix}#{mouse}#{pairing}#{synchronized}#{?battery_status,#{battery_status},}#{?battery_bar, #{battery_bar},}#{?battery_percentage, #{battery_percentage},} , %R , %d %b | #{username}#{root} | #{hostname} "
-tmux_conf_theme_status_right=" #{prefix}#{mouse}#{pairing}#{synchronized}#{?battery_status,#{battery_status},}#{?battery_bar, #{battery_bar},} | #(cd #{pane_current_path}; git rev-parse --abbrev-ref HEAD) | " # | #(weather) 
+tmux_conf_theme_status_right=" #{prefix}#{mouse}#{pairing}#{synchronized}#{?battery_status,#{battery_status},}#{?battery_bar, #{battery_bar},} | #(cd #{pane_current_path}; git rev-parse --abbrev-ref HEAD) | #{online}" # | #(weather) 
 
 # status left style
 #tmux_conf_theme_status_left_fg="$tmux_conf_theme_colour_cerulean,$tmux_conf_theme_colour_stone,$tmux_conf_theme_colour_stone"
@@ -381,7 +382,8 @@ tmux_conf_battery_bar_length="10"
 #   - gradient (default)
 #   - heat
 #   - "colour_full_fg,colour_empty_fg,colour_bg"
-tmux_conf_battery_bar_palette="gradient"
+# tmux_conf_battery_bar_palette="gradient"
+tmux_conf_battery_bar_palette="heat"
 #tmux_conf_battery_bar_palette="#d70000,#e4e4e4,#000000"   # red, white, black
 
 # battery hbar palette, possible values are:
