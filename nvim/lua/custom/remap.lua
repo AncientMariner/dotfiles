@@ -46,7 +46,7 @@ vim.keymap.set("n", "<leader>u", "<cmd>Undotree<CR>", {
 vim.keymap.set("n", "<leader>i", "<cmd>Inspect<CR>", {
   desc = "[I]nspect syntax",
 })
-vim.keymap.set("x", "<leader>i", ":'<,'>inspect<cr>", {
+vim.keymap.set("x", "<leader>i", ":'<,'>Inspect<cr>", {
   desc = "[i]nspect selected syntax",
 })
 

@@ -30,6 +30,7 @@ local c_bm_steel_blue  = "#5f81a5"
 -- black metal (gorgoroth) - brown
 local c_bm_warm_gray   = "#9b8d7f"
 local c_bm_taupe       = "#8c7f70"
+local c_bm_gor_bg_alt  = "#2a2325"
 -- black metal (immortal) - ice
 local c_bm_ice_blue    = "#7799bb"
 local c_bm_slate       = "#556677"
@@ -99,8 +100,30 @@ local c_wm_bone_kw    = "#4a2e00"
 local c_wm_bone_str   = "#2a1800"
 local c_wm_bone_sp    = "#6b1a10"
 
+local white_metal = {
+    alt = "#315459",
+    alt_bg = "#cfbfc7",
+    bg = "#e6e0e2",
+    comment = "#604954",
+    constant = "#535127",
+    fg = "#11090d",
+    func = "#67492c",
+    keyword = "#3d5723",
+    line = "#e6e0e2",
+    number = "#4d4f22",
+    operator = "#634554",
+    property = "#11090d",
+    string = "#335511",
+    type = "#5c4c3d",
+    visual = "#d7c1c8",
+    diag_red = "#a13b3b",
+    diag_blue = "#3a6ea5",
+    diag_yellow = "#8a6d1f",
+    diag_green = "#4b6b3f",
+}
+
 local white_metal_palettes = {
-    ["white-metal"]        = { kw = c_wm_forest_kw, str = c_wm_forest_str, sp = c_wm_forest_sp },
+    ["white-metal"]        = white_metal,
     ["white-metal-ash"]    = { kw = c_wm_ash_kw,    str = c_wm_ash_str,    sp = c_wm_ash_sp    },
     ["white-metal-bone"]   = { kw = c_wm_bone_kw,   str = c_wm_bone_str,   sp = c_wm_bone_sp   },
 }
@@ -130,26 +153,41 @@ local black_metal_palettes = {
 local function apply_white_metal(p)
     vim.cmd.colorscheme("default")
     local hl = vim.api.nvim_set_hl
-    hl(0, "Normal",       { fg = c_dark_dim,   bg = c_white })
-    hl(0, "NormalFloat",  { fg = c_dark_dim,   bg = c_near_white })
-    hl(0, "Comment",      { fg = c_stone })
-    hl(0, "Constant",     { fg = p.str })
-    hl(0, "String",       { fg = p.str })
-    hl(0, "Identifier",   { fg = c_dark_dim })
-    hl(0, "Function",     { fg = c_dim })
-    hl(0, "Statement",    { fg = p.kw })
-    hl(0, "Keyword",      { fg = p.kw })
-    hl(0, "Type",         { fg = c_dim })
-    hl(0, "Special",      { fg = p.sp })
-    hl(0, "LineNr",       { fg = c_stone })
-    hl(0, "CursorLineNr", { fg = c_dim, bold = true })
-    hl(0, "Visual",       { fg = c_white,      bg = c_dim })
-    hl(0, "Search",       { fg = c_white,      bg = p.sp })
-    hl(0, "StatusLine",   { fg = c_dark_dim,   bg = c_light_stone })
-    hl(0, "Pmenu",        { fg = c_dark_dim,   bg = c_near_white })
-    hl(0, "PmenuSel",     { fg = c_white,      bg = p.kw })
-    hl(0, "TelescopeSelection", { fg = c_white, bg = p.sp })
-    hl(0, "TelescopeMatching",  { fg = hglt_yellow })
+    local bg = p.bg or c_white
+    local fg = p.fg or c_dark_dim
+    local alt_bg = p.alt_bg or c_near_white
+    local keyword = p.keyword or p.kw
+    local string = p.string or p.str
+    local special = p.operator or p.sp
+
+    hl(0, "Normal",       { fg = fg, bg = bg })
+    hl(0, "NormalFloat",  { fg = fg, bg = alt_bg })
+    hl(0, "Comment",      { fg = p.comment or c_stone })
+    hl(0, "Constant",     { fg = p.constant or string })
+    hl(0, "String",       { fg = string })
+    hl(0, "Identifier",   { fg = p.property or fg })
+    hl(0, "Function",     { fg = p.func or c_dim })
+    hl(0, "Statement",    { fg = keyword })
+    hl(0, "Keyword",      { fg = keyword })
+    hl(0, "Type",         { fg = p.type or c_dim })
+    hl(0, "Number",       { fg = p.number or string })
+    hl(0, "Operator",     { fg = special })
+    hl(0, "Special",      { fg = special })
+    hl(0, "LineNr",       { fg = p.alt or c_stone })
+    hl(0, "CursorLineNr", { fg = p.comment or c_dim, bold = true })
+    hl(0, "Visual",       { fg = fg, bg = p.visual or c_dim })
+    hl(0, "Search",       { fg = fg, bg = p.visual or special })
+    hl(0, "StatusLine",   { fg = fg, bg = alt_bg })
+    hl(0, "Pmenu",        { fg = fg, bg = alt_bg })
+    hl(0, "PmenuSel",     { fg = bg, bg = p.alt or keyword })
+    hl(0, "DiagnosticError", { fg = p.diag_red or c_bm_crimson })
+    hl(0, "DiagnosticWarn",  { fg = p.diag_yellow or special })
+    hl(0, "DiagnosticInfo",  { fg = p.diag_blue or keyword })
+    hl(0, "DiagnosticHint",  { fg = p.diag_green or keyword })
+    hl(0, "TelescopeSelection", { fg = fg, bg = p.visual or special })
+    hl(0, "TelescopeMatching",  { fg = p.diag_yellow or hglt_yellow })
+	hl(0, "@variable",     { fg = p.property or fg })
+	hl(0, "@variable.lua", { fg = p.property or fg })
 end
 
 local function apply_black_metal(p)
@@ -158,7 +196,7 @@ local function apply_black_metal(p)
     local bg = p.bg or c_black
     local fg = p.fg or c_light_gray
     hl(0, "Normal",       { fg = fg, bg = bg })
-    hl(0, "NormalFloat",  { fg = fg, bg = bg })
+	hl(0, "NormalFloat", { 	fg = fg, bg = "#28231d" })
     hl(0, "Comment",      { fg = c_dark_gray })
     hl(0, "Constant",     { fg = p.str })
     hl(0, "String",       { fg = p.str })
@@ -179,10 +217,6 @@ local function apply_black_metal(p)
 	hl(0, "TelescopeMatching",  { fg = hglt_yellow })
 
 
-	hl(0, "NormalFloat", {
-	  fg = fg,
-	  bg = "#28231d",
-	})
 
 end
 
@@ -261,8 +295,9 @@ end
 function ColorMyPencils(color)
 	-- color = color or "rose-pine-moon"
   	-- color = color or "catppuccin"
-  	-- color = color or "black-metal-gorgoroth"
-	color = color or "black-metal-metropolis"
+  	-- color = color or "tokyonight"
+  	color = color or "black-metal-gorgoroth"
+	-- color = color or "black-metal-metropolis"
 	-- color = color or "gruvbox"
 	-- color = color or "white-metal"
 	-- color = color or "brightburn"
