@@ -186,6 +186,7 @@ local function apply_white_metal(p)
     hl(0, "DiagnosticHint",  { fg = p.diag_green or keyword })
     hl(0, "TelescopeSelection", { fg = fg, bg = p.visual or special })
     hl(0, "TelescopeMatching",  { fg = p.diag_yellow or hglt_yellow })
+	hl(0, "SnacksDashboardHeader", { fg = keyword, bold = true })
 	hl(0, "@variable",     { fg = p.property or fg })
 	hl(0, "@variable.lua", { fg = p.property or fg })
 end
@@ -215,6 +216,7 @@ local function apply_black_metal(p)
     hl(0, "PmenuSel",     { fg = c_black,      bg = p.kw })
 	hl(0, "TelescopeSelection", { fg = c_black, bg = p.sp })
 	hl(0, "TelescopeMatching",  { fg = hglt_yellow })
+	hl(0, "SnacksDashboardHeader", { fg = p.kw, bold = true })
 
 
 
@@ -290,6 +292,7 @@ local function apply_brightburn(p)
     hl(0, "TelescopePromptNormal", default)
     hl(0, "TelescopeResultsNormal", default)
     hl(0, "TelescopePreviewNormal", default)
+    hl(0, "SnacksDashboardHeader", { fg = p.yellow2, bold = true })
 end
 
 function ColorMyPencils(color)
